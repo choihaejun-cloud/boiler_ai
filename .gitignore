@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+data_store/
+*.db
+update_log.txt
+retrieval_log.txt

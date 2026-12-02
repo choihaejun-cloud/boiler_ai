@@ -1,0 +1,8 @@
+streamlit
+chromadb
+bcrypt
+requests
+sentence-transformers
+pandas
+pytest
+PyMuPDF

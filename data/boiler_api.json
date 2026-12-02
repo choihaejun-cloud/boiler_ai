@@ -1,0 +1,43 @@
+{
+  "name": "Boiler Equipment API (mock)",
+  "version": "1.0",
+  "base_url": "http://127.0.0.1:8765",
+  "notes": "모의 서버용 명세. 실제 설비에 연결할 때는 base_url과 인증 방식만 바꾼다.",
+  "limits": {
+    "target_temperature_min": 35,
+    "target_temperature_max": 85,
+    "unit": "C"
+  },
+  "endpoints": [
+    {
+      "name": "get_status",
+      "method": "GET",
+      "path": "/status",
+      "auth_role": "worker,admin",
+      "response": {
+        "temperature": "number (℃)",
+        "pressure": "number (bar)",
+        "state": "ON|OFF|ERROR",
+        "target_temperature": "number (℃)",
+        "queried_at": "string"
+      }
+    },
+    {
+      "name": "set_target_temperature",
+      "method": "POST",
+      "path": "/control/target-temperature",
+      "auth_role": "admin",
+      "request": {
+        "target_temperature": "number, 35~85"
+      },
+      "response": {
+        "ok": true,
+        "target_temperature": "number",
+        "previous": "number"
+      },
+      "errors": {
+        "400": "범위 밖 또는 형식 오류"
+      }
+    }
+  ]
+}
